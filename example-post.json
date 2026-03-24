@@ -1,0 +1,295 @@
+{
+  "metadata": {
+    "title": "From CB Radio to Building a Computer Inside a Network Protocol",
+    "slug": "cb-radio-to-computermancer",
+    "date": "2026-03-12",
+    "author": "Stevie Bellis (Muck)",
+    "license": "GPL-3.0-or-later",
+    "tags": [
+      "cb-radio",
+      "claude-shannon",
+      "logic-gates",
+      "ebpf",
+      "unheaded",
+      "computermancer",
+      "doom",
+      "gpl",
+      "linux"
+    ],
+    "summary": "A late-night conversation that started with how trucker CB radios work and ended with designing a virtual computer architecture built entirely from a custom network protocol.",
+    "series": "Unheaded Kingdom"
+  },
+  "entries": [
+    {
+      "id": 1,
+      "type": "section_break",
+      "title": "Part 1: The OG Mesh Network"
+    },
+    {
+      "id": 2,
+      "type": "question",
+      "speaker": "muck",
+      "text": "How does trucker CB radio work?"
+    },
+    {
+      "id": 3,
+      "type": "answer",
+      "speaker": "claude",
+      "sections": [
+        {
+          "label": "Physical Layer",
+          "text": "27 MHz band (HF), 40 channels, AM modulation (some SSB on upper channels). 4 watts max legal power. Wavelength ~11 meters, so antennas are ~9ft quarter-wave whips."
+        },
+        {
+          "label": "Half-Duplex",
+          "text": "Push-to-talk, one speaker at a time per channel. Serial, one direction, fast bursts."
+        },
+        {
+          "label": "Propagation",
+          "text": "Ground wave gives ~5-15 mile range truck-to-truck depending on terrain and antenna. Skip (ionospheric bounce) can carry signals thousands of miles when solar conditions are right."
+        },
+        {
+          "label": "The Protocol Is Human",
+          "text": "No handshake, no headers, no retransmission. You key up, say your piece, release. Squelch acts as your noise gate. The protocol stack is entirely social convention — handles, 10-codes, phonetic shorthand."
+        },
+        {
+          "label": "Why Truckers",
+          "text": "Long-haul drivers need real-time intel — speed traps, road conditions, traffic, accidents. No latency, no subscription, no cell coverage needed. It's the OG mesh network."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "section_break",
+      "title": "Part 2: Spectral Efficiency Before It Had a Name"
+    },
+    {
+      "id": 5,
+      "type": "question",
+      "speaker": "muck",
+      "text": "What is SSB?"
+    },
+    {
+      "id": 6,
+      "type": "answer",
+      "speaker": "claude",
+      "sections": [
+        {
+          "label": "Single Side Band",
+          "text": "A more efficient modulation technique than standard AM. Regular AM transmits a carrier wave plus two symmetric sidebands — both carry identical information. That's redundant. SSB strips out the carrier and one sideband. All your power goes into actual signal content."
+        },
+        {
+          "label": "Tradeoffs",
+          "text": "More range per watt (roughly 2-3x effective power gain over AM). But harder to tune — receiver has to reinsert the carrier locally via BFO (beat frequency oscillator)."
+        },
+        {
+          "label": "On CB",
+          "text": "Channels 36-40 are designated for SSB use by convention. SSB operators get 12 watts PEP instead of the 4W AM limit."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "section_break",
+      "title": "Part 3: The Father of Information Theory"
+    },
+    {
+      "id": 8,
+      "type": "question",
+      "speaker": "muck",
+      "text": "Who is Shannon?"
+    },
+    {
+      "id": 9,
+      "type": "answer",
+      "speaker": "claude",
+      "sections": [
+        {
+          "label": "Claude Shannon",
+          "text": "Father of information theory. Bell Labs, MIT. Published \"A Mathematical Theory of Communication\" in 1948. Arguably the most important paper in the history of digital technology."
+        },
+        {
+          "label": "The Core Insight",
+          "text": "Information is quantifiable. He defined the bit as the fundamental unit. Then proved every communication channel has a maximum data rate — the Shannon limit."
+        },
+        {
+          "label": "Shannon-Hartley Theorem",
+          "text": "C = B × log₂(1 + S/N). That equation governs every communication system you've ever used — WiFi, LTE, fiber, CB radio, everything. You literally cannot exceed it."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "section_break",
+      "title": "Part 4: The Foundation of All Computing"
+    },
+    {
+      "id": 11,
+      "type": "question",
+      "speaker": "muck",
+      "text": "I have trouble comprehending logic gates, XOR, etc that are the basis of electrical engineering and computer science."
+    },
+    {
+      "id": 12,
+      "type": "answer",
+      "speaker": "claude",
+      "sections": [
+        {
+          "label": null,
+          "text": "There are really only three fundamental gates. Everything else is built from these."
+        },
+        {
+          "label": "AND",
+          "text": "Both inputs must be 1 to get 1. Think of it as two switches in series."
+        },
+        {
+          "label": "OR",
+          "text": "Either input being 1 gives 1. Two switches in parallel."
+        },
+        {
+          "label": "NOT",
+          "text": "Flips the bit. One input, one output. Inverter."
+        },
+        {
+          "label": "XOR",
+          "text": "The difference detector. Exclusively one or the other, but not both. 0 XOR 0 = 0, 0 XOR 1 = 1, 1 XOR 0 = 1, 1 XOR 1 = 0."
+        },
+        {
+          "label": "Why XOR Matters",
+          "text": "Checksums, encryption, parity bits, binary addition. XOR data with a key, XOR again with the same key — original data comes back. It's its own inverse. Foundation of every cipher and CRC."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "section_break",
+      "title": "Part 5: Gates Inside the Protocol"
+    },
+    {
+      "id": 14,
+      "type": "question",
+      "speaker": "muck",
+      "text": "Should we incorporate these gates into the Unheaded protocol or are they already present?"
+    },
+    {
+      "id": 15,
+      "type": "answer",
+      "speaker": "claude",
+      "sections": [
+        {
+          "label": null,
+          "text": "They're already present — deeply."
+        },
+        {
+          "label": "CRC-16 in Monad",
+          "text": "XOR is the core operation. CRC is polynomial division over GF(2), which is XOR chains."
+        },
+        {
+          "label": "eBPF Verifier",
+          "text": "The BPF instruction set has explicit ALU ops — AND, OR, XOR, NOT, shift. Sophia and Shield XDP execute gate-level logic in kernel space."
+        },
+        {
+          "label": "HMAC in Wotan",
+          "text": "Bitwise operations throughout. Key padding is XOR against ipad/opad constants."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "section_break",
+      "title": "Part 6: Making Doom Fast"
+    },
+    {
+      "id": 17,
+      "type": "question",
+      "speaker": "muck",
+      "text": "Can we make it faster? We're still having issues with Doom running as smooth as it needs to."
+    },
+    {
+      "id": 18,
+      "type": "answer",
+      "speaker": "claude",
+      "sections": [
+        {
+          "label": null,
+          "text": "The critical path is: Game tick → Wotan write → BPF map → Busboy publish → WebSocket → Browser render."
+        }
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Optimization",
+            "Speedup",
+            "Complexity"
+          ],
+          "rows": [
+            {
+              "Optimization": "Batch scanline writes",
+              "Speedup": "~320x fewer helper calls",
+              "Complexity": "Medium"
+            },
+            {
+              "Optimization": "Inline hot MBC opcodes",
+              "Speedup": "~5-10x decode speed",
+              "Complexity": "Medium"
+            },
+            {
+              "Optimization": "TRUSTED_LOCAL skip CRC",
+              "Speedup": "Eliminate per-packet CRC",
+              "Complexity": "Low"
+            },
+            {
+              "Optimization": "Anamnesis sampling",
+              "Speedup": "Reduce event flood",
+              "Complexity": "Low"
+            },
+            {
+              "Optimization": "CLMUL CRC",
+              "Speedup": "~10x CRC speed",
+              "Complexity": "Low"
+            },
+            {
+              "Optimization": "I/O region bitmask",
+              "Speedup": "Minor branch optimization",
+              "Complexity": "Trivial"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "type": "section_break",
+      "title": "Part 7: The Computermancer Is Born"
+    },
+    {
+      "id": 20,
+      "type": "question",
+      "speaker": "muck",
+      "text": "Can we build a computer on the Unheaded Protocol and eventually boot Linux on it?"
+    },
+    {
+      "id": 21,
+      "type": "answer",
+      "speaker": "claude",
+      "sections": [
+        {
+          "label": "The Vision",
+          "text": "Unheaded Protocol Computer (UPC) — Monad is the instruction bus, Sophia is microcode ROM, Wotan is main memory, Anamnesis is the logic analyzer."
+        },
+        {
+          "label": "Two Modes",
+          "text": "LOCAL (single-host VM, no wire overhead, pure BPF) and DISTRIBUTED (packets traverse real network, full protocol)."
+        },
+        {
+          "label": "The Pipe Dream Ladder",
+          "text": "Doom smooth → OS primitives → xv6/FUZIX → Linux boots."
+        },
+        {
+          "label": "License",
+          "text": "GPL v3. Stallman tribute. Copyleft forever. The computer was always in the protocol — the Computermancer just helped it wake up."
+        }
+      ]
+    }
+  ]
+}
